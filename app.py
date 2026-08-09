@@ -12,9 +12,26 @@ from sentence_transformers import SentenceTransformer
 
 st.set_page_config(
     page_title="StylIQ",
-    page_icon="✨",
+    page_icon="◆",
     layout="wide"
 )
+
+
+# ============================================================
+# DESIGN TOKENS
+# ============================================================
+# Ink-black canvas, warm ivory text, single antique-gold accent.
+# Display serif for names/headlines, Inter for UI copy,
+# IBM Plex Mono for data — tags, prices, the match-score readout.
+# The signature element is the match score rendered as a thin
+# horizontal "spec sheet" bar rather than a plain percentage.
+
+BG = "#0E0E10"
+SURFACE = "#151517"
+TEXT = "#EDEBE6"
+TEXT_MUTED = "#8C887E"
+ACCENT = "#C9A227"
+BORDER = "#2A2A2C"
 
 
 # ============================================================
@@ -22,29 +39,236 @@ st.set_page_config(
 # ============================================================
 
 st.markdown(
-    """
+    f"""
     <style>
 
-    .main {
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+    html, body, [class*="css"] {{
+        font-family: 'Inter', sans-serif;
+    }}
+
+    .stApp {{
+        background-color: {BG};
+        color: {TEXT};
+    }}
+
+    .main {{
         padding-top: 1rem;
-    }
+    }}
 
-    .block-container {
-        padding-top: 2rem;
-        padding-bottom: 3rem;
-    }
+    .block-container {{
+        padding-top: 2.5rem;
+        padding-bottom: 4rem;
+        max-width: 1180px;
+    }}
 
-    .stButton > button {
+    /* ---------- Headline / wordmark ---------- */
+
+    .sq-wordmark {{
+        text-align: center;
+        font-family: 'Playfair Display', serif;
+        font-weight: 600;
+        font-size: 2.6rem;
+        letter-spacing: 0.14em;
+        color: {TEXT};
+        margin-bottom: 0.35rem;
+    }}
+
+    .sq-rule {{
+        width: 64px;
+        height: 1px;
+        background: {ACCENT};
+        margin: 0 auto 1.1rem auto;
+    }}
+
+    .sq-tagline {{
+        text-align: center;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: {TEXT_MUTED};
+        margin-bottom: 2.2rem;
+    }}
+
+    /* ---------- Sidebar ---------- */
+
+    [data-testid="stSidebar"] {{
+        background-color: {SURFACE};
+        border-right: 1px solid {BORDER};
+        padding-top: 1.5rem;
+    }}
+
+    [data-testid="stSidebar"] h2 {{
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.78rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: {TEXT};
+        border-bottom: 1px solid {BORDER};
+        padding-bottom: 0.6rem;
+        margin-bottom: 0.4rem;
+    }}
+
+    [data-testid="stSidebar"] p {{
+        font-size: 0.82rem;
+        color: {TEXT_MUTED};
+    }}
+
+    [data-testid="stSidebar"] label {{
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: {TEXT_MUTED} !important;
+    }}
+
+    /* Inputs, selects, sliders */
+
+    .stSelectbox div[data-baseweb="select"] > div {{
+        background-color: {BG};
+        border: 1px solid {BORDER};
+        border-radius: 2px;
+        color: {TEXT};
+    }}
+
+    .stTextInput input {{
+        background-color: {SURFACE};
+        border: 1px solid {BORDER};
+        border-radius: 2px;
+        color: {TEXT};
+        font-family: 'Inter', sans-serif;
+    }}
+
+    .stTextInput input::placeholder {{
+        color: {TEXT_MUTED};
+        opacity: 0.7;
+    }}
+
+    .stSlider [data-baseweb="slider"] > div > div {{
+        background: {ACCENT} !important;
+    }}
+
+    /* ---------- Buttons ---------- */
+
+    .stButton > button {{
         width: 100%;
-        border-radius: 12px;
+        border-radius: 2px;
         height: 3rem;
-        font-size: 18px;
-        font-weight: bold;
-    }
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.82rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        background-color: transparent;
+        color: {ACCENT};
+        border: 1px solid {ACCENT};
+        transition: all 0.15s ease;
+    }}
 
-    [data-testid="stSidebar"] {
-        padding-top: 1rem;
-    }
+    .stButton > button:hover {{
+        background-color: {ACCENT};
+        color: {BG};
+        border: 1px solid {ACCENT};
+    }}
+
+    /* ---------- Alerts ---------- */
+
+    div[data-testid="stNotificationContentSuccess"],
+    div[data-testid="stNotificationContentError"],
+    div[data-testid="stNotificationContentWarning"] {{
+        font-family: 'Inter', sans-serif;
+    }}
+
+    /* ---------- Product cards ---------- */
+
+    .sq-card {{
+        border-top: 1px solid {BORDER};
+        padding-top: 0.9rem;
+        margin-top: 0.6rem;
+    }}
+
+    .sq-tags {{
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: {TEXT_MUTED};
+        margin-top: 0.7rem;
+    }}
+
+    .sq-name {{
+        font-family: 'Playfair Display', serif;
+        font-weight: 500;
+        font-size: 1.15rem;
+        color: {TEXT};
+        margin: 0.25rem 0 0.5rem 0;
+        line-height: 1.3;
+    }}
+
+    .sq-row {{
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.82rem;
+        color: {TEXT};
+        margin-bottom: 0.5rem;
+    }}
+
+    .sq-price {{
+        font-weight: 500;
+        color: {TEXT};
+    }}
+
+    .sq-rating {{
+        color: {TEXT_MUTED};
+    }}
+
+    .sq-score-label {{
+        display: flex;
+        justify-content: space-between;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.66rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: {TEXT_MUTED};
+        margin-bottom: 0.3rem;
+    }}
+
+    .sq-score-track {{
+        width: 100%;
+        height: 3px;
+        background: {BORDER};
+        margin-bottom: 0.2rem;
+    }}
+
+    .sq-score-fill {{
+        height: 3px;
+        background: {ACCENT};
+    }}
+
+    /* ---------- Expander / footer ---------- */
+
+    [data-testid="stExpander"] {{
+        border: 1px solid {BORDER};
+        border-radius: 2px;
+        background-color: {SURFACE};
+    }}
+
+    hr {{
+        border-color: {BORDER} !important;
+    }}
+
+    .sq-footer {{
+        text-align: center;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        color: {TEXT_MUTED};
+        line-height: 1.8;
+    }}
 
     </style>
     """,
@@ -436,25 +660,12 @@ def recommend_products(
 
 st.markdown(
     """
-    <h1 style="text-align:center;">
-        ✨ StylIQ ✨
-    </h1>
+    <div class="sq-wordmark">STYLIQ</div>
+    <div class="sq-rule"></div>
+    <div class="sq-tagline">Semantic fashion search &mdash; describe it, we'll find it</div>
     """,
     unsafe_allow_html=True
 )
-
-
-st.markdown(
-    """
-    <p style="text-align:center; font-size:18px;">
-        AI-powered fashion recommendations tailored to your style ✨
-    </p>
-    """,
-    unsafe_allow_html=True
-)
-
-
-st.write("")
 
 
 # ============================================================
@@ -463,10 +674,10 @@ st.write("")
 
 with st.sidebar:
 
-    st.header("🎀 Filters")
+    st.header("Filters")
 
     st.write(
-        "Personalize your recommendations."
+        "Narrow the search before you look."
     )
 
 
@@ -484,7 +695,7 @@ with st.sidebar:
 
 
     selected_brand = st.selectbox(
-        "🏷️ Brand",
+        "Brand",
         ["All"] + brands
     )
 
@@ -503,7 +714,7 @@ with st.sidebar:
 
 
     selected_colour = st.selectbox(
-        "🎨 Colour",
+        "Colour",
         ["All"] + colours
     )
 
@@ -523,7 +734,7 @@ with st.sidebar:
 
 
     price_range = st.slider(
-        "💰 Price Range",
+        "Price range (₹)",
         min_value=min_dataset_price,
         max_value=max_dataset_price,
         value=(
@@ -538,7 +749,7 @@ with st.sidebar:
     # --------------------------------------------------------
 
     selected_rating = st.slider(
-        "⭐ Minimum Rating",
+        "Minimum rating",
         min_value=0.0,
         max_value=5.0,
         value=0.0,
@@ -551,7 +762,7 @@ with st.sidebar:
     # --------------------------------------------------------
 
     top_k = st.slider(
-        "🔢 Number of recommendations",
+        "Number of recommendations",
         min_value=3,
         max_value=10,
         value=5
@@ -563,7 +774,7 @@ with st.sidebar:
 # ============================================================
 
 query = st.text_input(
-    "🔍 Describe your style",
+    "Describe your style",
     placeholder=(
         "e.g. black party dress, "
         "blue denim jeans, white sneakers"
@@ -579,7 +790,7 @@ st.write("")
 # ============================================================
 
 search_button = st.button(
-    "✨ FIND MY STYLE",
+    "Find my style",
     use_container_width=True
 )
 
@@ -610,7 +821,7 @@ if search_button:
         # ----------------------------------------------------
 
         with st.spinner(
-            "Finding your perfect matches... ✨"
+            "Finding your matches..."
         ):
 
             results = recommend_products(
@@ -661,19 +872,19 @@ if search_button:
 
         else:
 
-            st.success(
-                f"Found {len(results)} recommendations ✨"
-            )
-
-
-            st.subheader(
-                "💖 Recommended For You"
-            )
-
-
-            st.caption(
-                f"Recommendations based on semantic similarity "
-                f"to “{query}” and your selected preferences."
+            st.markdown(
+                f"""
+                <div class="sq-tags" style="margin-top:1.2rem;">
+                    {len(results)} results &middot; ranked by semantic match
+                </div>
+                <div class="sq-name" style="font-size:1.4rem;">
+                    Recommended for you
+                </div>
+                <div style="color:{TEXT_MUTED}; font-size:0.85rem; margin-bottom:0.5rem;">
+                    Matched to &ldquo;{query}&rdquo; and your selected filters.
+                </div>
+                """,
+                unsafe_allow_html=True
             )
 
 
@@ -722,79 +933,60 @@ if search_button:
 
                             except Exception:
 
-                                st.write(
-                                    "🖼️ Image unavailable"
+                                st.markdown(
+                                    f'<div style="color:{TEXT_MUTED}; '
+                                    f'font-family:\'IBM Plex Mono\', monospace; '
+                                    f'font-size:0.75rem;">Image unavailable</div>',
+                                    unsafe_allow_html=True
                                 )
 
 
                         # ------------------------------------
-                        # PRODUCT NAME
+                        # RATING (formatted for the card)
                         # ------------------------------------
 
-                        st.markdown(
-                            f"### {product['name']}"
-                        )
+                        if pd.notna(product["avg_rating"]):
 
-
-                        # ------------------------------------
-                        # BRAND
-                        # ------------------------------------
-
-                        st.write(
-                            f"**Brand:** {product['brand']}"
-                        )
-
-
-                        # ------------------------------------
-                        # COLOUR
-                        # ------------------------------------
-
-                        st.write(
-                            f"**Colour:** {product['colour']}"
-                        )
-
-
-                        # ------------------------------------
-                        # PRICE
-                        # ------------------------------------
-
-                        st.write(
-                            f"**Price:** "
-                            f"₹{product['price']:,.0f}"
-                        )
-
-
-                        # ------------------------------------
-                        # RATING
-                        # ------------------------------------
-
-                        if pd.notna(
-                            product["avg_rating"]
-                        ):
-
-                            st.write(
-                                f"⭐ "
-                                f"{product['avg_rating']:.1f}/5"
-                            )
+                            rating_text = f"{product['avg_rating']:.1f} / 5"
 
                         else:
 
-                            st.write(
-                                "⭐ No rating available"
-                            )
+                            rating_text = "Unrated"
 
 
                         # ------------------------------------
-                        # MATCH SCORE
+                        # MATCH SCORE BAR WIDTH
                         # ------------------------------------
 
-                        st.write(
-                            f"🎯 Match: "
-                            f"{product['Match Score']:.2f}%"
+                        score = float(product["Match Score"])
+
+                        score_width = max(0, min(100, score))
+
+
+                        # ------------------------------------
+                        # CARD BODY
+                        # ------------------------------------
+
+                        st.markdown(
+                            f"""
+                            <div class="sq-card">
+                                <div class="sq-tags">{product['brand']} &middot; {product['colour']}</div>
+                                <div class="sq-name">{product['name']}</div>
+                                <div class="sq-row">
+                                    <span class="sq-price">₹{product['price']:,.0f}</span>
+                                    <span class="sq-rating">{rating_text}</span>
+                                </div>
+                                <div class="sq-score-label">
+                                    <span>Match</span>
+                                    <span>{score:.1f}%</span>
+                                </div>
+                                <div class="sq-score-track">
+                                    <div class="sq-score-fill" style="width:{score_width}%;"></div>
+                                </div>
+                            </div>
+                            """,
+                            unsafe_allow_html=True
                         )
-
-
-                        st.divider()
 
 # ============================================================
 # ABOUT THE MODEL
@@ -802,53 +994,43 @@ if search_button:
 
 st.markdown("---")
 
-with st.expander("🧠 How does Fashion Finder work?"):
+with st.expander("How does StylIQ work?"):
 
     st.markdown(
         """
-        ### Recommendation Pipeline
-
-        **1. Product Data**
-        
+        **1. Product data**
         Fashion products are cleaned and prepared from the
         fashion dataset.
 
-        **2. Semantic Understanding**
-        
+        **2. Semantic understanding**
         Product descriptions and attributes are converted
         into vector embeddings using SentenceTransformer.
 
-        **3. Similarity Search**
-        
+        **3. Similarity search**
         FAISS performs efficient similarity search between
         the user's query and product embeddings.
 
-        **4. Product-Type Filtering**
-        
+        **4. Product-type filtering**
         Explicit product types such as dresses, jeans,
         shirts and sneakers are identified to improve
         recommendation relevance.
 
-        **5. User Preferences**
-        
-        Recommendations can be refined using:
-        
-        - Brand
-        - Colour
-        - Price range
-        - Minimum rating
+        **5. User preferences**
+        Recommendations can be refined using brand, colour,
+        price range and minimum rating.
 
-        **6. Top-K Recommendations**
-        
+        **6. Top-K recommendations**
         The system returns the most relevant products
         according to semantic similarity.
 
-        ### Model Evaluation
+        ---
+
+        **Model evaluation**
 
         The semantic recommendation model achieved the
         best NDCG@5 among the tested approaches.
 
-        **Semantic NDCG@5: 0.762**
+        Semantic NDCG@5: **0.762**
 
         This was higher than the tested hybrid configurations,
         so the semantic model was selected as the primary
@@ -860,14 +1042,10 @@ with st.expander("🧠 How does Fashion Finder work?"):
 st.markdown("---")
 
 st.markdown(
-    """
-    <div style="text-align:center;">
-
-    👗 **Fashion Finder**  
-    AI-powered fashion recommendation system
-
-    Built using **Python • SentenceTransformers • FAISS • Streamlit**
-
+    f"""
+    <div class="sq-footer">
+        STYLIQ &mdash; AI-powered fashion recommendation system<br>
+        Built with Python &middot; SentenceTransformers &middot; FAISS &middot; Streamlit
     </div>
     """,
     unsafe_allow_html=True
