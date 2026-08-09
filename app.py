@@ -437,7 +437,7 @@ def recommend_products(
 st.markdown(
     """
     <h1 style="text-align:center;">
-        👗 Fashion Finder
+        ✨ StylIQ ✨
     </h1>
     """,
     unsafe_allow_html=True
