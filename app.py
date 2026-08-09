@@ -11,8 +11,8 @@ from sentence_transformers import SentenceTransformer
 # ============================================================
 
 st.set_page_config(
-    page_title="Fashion Finder",
-    page_icon="👗",
+    page_title="StylIQ",
+    page_icon="✨",
     layout="wide"
 )
 
